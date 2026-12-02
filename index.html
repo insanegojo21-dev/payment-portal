@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Payment Portal</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #eef3f9;
+}
+.container {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 15px #0002;
+}
+h1 { color: #1556a0; }
+input {
+  width: 90%;
+  padding: 14px;
+  margin: 15px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 18px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  background: #1556d6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+}
+#qrcode {
+  display: flex;
+  justify-content: center;
+  margin: 20px;
+}
+p { color: #555; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>My Payment Portal</h1>
+  <p>Welcome! Make your UPI payment here.</p>
+
+  <input id="amount" type="number"
+    min="1" step="0.01"
+    placeholder="Enter amount in ₹">
+
+  <button onclick="generateQR()">
+    Generate Payment QR
+  </button>
+
+  <div id="qrcode"></div>
+  <p id="message">
+    UPI payment setup is coming soon.
+  </p>
+</div>
+
+<script>
+const UPI_ID = "YOUR-UPI-ID";
+const PAYEE_NAME = "My Business";
+
+function generateQR() {
+  const amount = Number(
+    document.getElementById("amount").value
+  );
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Enter a valid amount.");
+    return;
+  }
+
+  if (UPI_ID === "YOUR-UPI-ID") {
+    alert("Your UPI ID will be added later.");
+    return;
+  }
+
+  const params = new URLSearchParams({
+    pa: UPI_ID,
+    pn: PAYEE_NAME,
+    am: amount.toFixed(2),
+    cu: "INR"
+  });
+
+  const link = "upi://pay?" + params.toString();
+
+  document.getElementById("qrcode").innerHTML = "";
+
+  const script = document.createElement("script");
+  script.src =
+    "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+
+  script.onload = function() {
+    new QRCode(document.getElementById("qrcode"), {
+      text: link,
+      width: 200,
+      height: 200
+    });
+    document.getElementById("message").textContent =
+      "Scan using your UPI app. Verify payment in your bank account.";
+  };
+
+  document.head.appendChild(script);
+}
+</script>
+</body>
+</html>
