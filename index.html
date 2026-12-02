@@ -4,47 +4,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BlueLedger Pay | Secure Payments</title>
-<meta name="theme-color" content="#101b35">
+<title>BlueLedger Pay</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:Arial,sans-serif;
-  background:#f3f6fc;
+  background:#f2f5fb;
   color:#17233d;
   min-height:100vh;
 }
 header{
   background:#101b35;
   color:white;
-  padding:20px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+  padding:22px;
+  text-align:center;
 }
-.logo{font-size:23px;font-weight:800}
+.logo{font-size:25px;font-weight:bold}
 .logo span{color:#48c6a8}
-.tag{font-size:12px;color:#bdc9df}
-main{max-width:950px;margin:45px auto;padding:0 18px}
-.hero{text-align:center;margin-bottom:30px}
-.hero h1{font-size:32px;margin-bottom:10px}
-.hero p{color:#68758c;line-height:1.6}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+main{
+  max-width:480px;
+  margin:45px auto;
+  padding:15px;
+}
 .card{
   background:white;
+  padding:28px;
   border-radius:18px;
-  padding:27px;
-  box-shadow:0 8px 30px #17233d0c;
+  box-shadow:0 8px 30px #17233d12;
+  text-align:center;
 }
-.card h2{font-size:20px;margin-bottom:20px}
-label{display:block;font-size:13px;font-weight:bold;margin:17px 0 8px}
+h2{margin-bottom:20px}
+p{color:#718096;line-height:1.6}
+label{
+  display:block;
+  text-align:left;
+  font-weight:bold;
+  margin:20px 0 8px;
+}
 input{
   width:100%;
-  padding:14px;
+  padding:15px;
   border:1px solid #dce3ef;
   border-radius:10px;
-  font-size:16px;
+  font-size:18px;
 }
 button{
   width:100%;
@@ -55,46 +58,49 @@ button{
   color:white;
   font-size:16px;
   font-weight:bold;
-  cursor:pointer;
   margin-top:20px;
+  cursor:pointer;
 }
-.qr-area{
-  background:#f5f8fd;
-  border:2px dashed #cbd6e7;
-  border-radius:14px;
-  min-height:220px;
+.back{
+  background:#e9eef7;
+  color:#17233d;
+}
+#paymentPage{display:none}
+.amount{
+  font-size:32px;
+  font-weight:bold;
+  margin:12px 0 24px;
+}
+.qr{
+  width:220px;
+  height:220px;
+  max-width:100%;
+  margin:20px auto;
+  border:2px dashed #b8c6d9;
+  border-radius:12px;
   display:flex;
   align-items:center;
   justify-content:center;
-  text-align:center;
+  background:#f7f9fd;
   padding:20px;
+  color:#64748b;
+  line-height:1.6;
 }
-.qr-placeholder{color:#64738c;line-height:1.7}
-.symbol{font-size:45px;margin-bottom:10px}
-.amount{font-size:32px;font-weight:800;margin:15px 0}
 .notice{
-  background:#fff7e6;
+  background:#fff6df;
   color:#79530c;
-  padding:13px;
+  padding:14px;
   border-radius:10px;
   font-size:13px;
+  text-align:left;
   line-height:1.6;
-  margin-top:18px;
+  margin-top:20px;
 }
-.result{
-  display:none;
-  background:#edf8f4;
-  border-radius:12px;
-  padding:15px;
-  margin-top:18px;
-  line-height:1.7;
-}
-.reference{font-weight:bold;word-break:break-all}
-footer{text-align:center;color:#8290a6;font-size:12px;padding:25px}
-@media(max-width:700px){
-  .layout{grid-template-columns:1fr}
-  .hero h1{font-size:26px}
-  header{padding:18px}
+footer{
+  text-align:center;
+  padding:25px;
+  font-size:12px;
+  color:#8290a6;
 }
 </style>
 </head>
@@ -103,77 +109,70 @@ footer{text-align:center;color:#8290a6;font-size:12px;padding:25px}
 
 <header>
   <div class="logo">BlueLedger <span>Pay</span></div>
-  <div class="tag">PAYMENT PORTAL</div>
+  <p style="color:#bdc9df;font-size:12px">PAYMENT PORTAL</p>
 </header>
 
 <main>
 
-<section class="hero">
-  <h1>Simple. Secure. Payments.</h1>
-  <p>Enter the amount to create a payment request.</p>
-</section>
-
-<div class="layout">
-
-<section class="card">
+<!-- PAGE 1 -->
+<section class="card" id="amountPage">
   <h2>Enter Payment Amount</h2>
+  <p>Enter the amount you want to pay.</p>
 
   <form id="paymentForm">
     <label for="amount">Amount (INR)</label>
     <input
       id="amount"
       type="number"
-      placeholder="Enter amount"
+      placeholder="₹ Enter amount"
       min="1"
       max="1000000"
       step="0.01"
       required
     >
 
-    <button type="submit">Continue to Payment</button>
+    <button type="submit">Continue to Payment →</button>
   </form>
 </section>
 
-<section class="card">
-  <h2>Payment Summary</h2>
+<!-- PAGE 2 -->
+<section class="card" id="paymentPage">
+  <h2>Complete Your Payment</h2>
 
-  <div class="qr-area">
-    <div class="qr-placeholder">
-      <div class="symbol">▦</div>
+  <p>Amount to pay</p>
+  <div class="amount" id="displayAmount">₹0.00</div>
+
+  <h3>Scan QR to Pay</h3>
+
+  <div class="qr" id="qrArea">
+    <div>
+      <div style="font-size:45px">▦</div>
       <strong>IOB Merchant QR</strong>
-      <p>Bank integration is not connected yet.</p>
+      <p style="font-size:12px">QR integration pending</p>
     </div>
   </div>
 
-  <div id="summary" style="display:none">
-    <p style="margin-top:20px;color:#68758c">Amount to pay</p>
-    <div class="amount" id="displayAmount">₹0.00</div>
-    <p><strong>Reference:</strong></p>
-    <p class="reference" id="displayReference"></p>
-  </div>
-
   <div class="notice">
-    <strong>Payment integration pending</strong><br>
-    This demonstration does not generate an actual IOB QR code,
-    initiate a bank payment, or confirm money received.
-    Approved IOB merchant integration is required for real payments.
+    <strong>Payment setup pending</strong><br>
+    The actual IOB merchant QR has not been connected yet.
+    No payment can be made through this placeholder.
   </div>
 
-  <div class="result" id="result">
-    <strong>Payment request created.</strong><br>
-    Status: Awaiting bank integration
-  </div>
+  <button class="back" type="button" onclick="goBack()">
+    ← Back
+  </button>
 </section>
 
-</div>
 </main>
 
 <footer>
-© 2026 BlueLedger Pay. Payment portal demonstration.
+  © 2026 BlueLedger Pay
 </footer>
 
 <script>
-document.getElementById("paymentForm").addEventListener("submit",function(event){
+const form = document.getElementById("paymentForm");
+
+form.addEventListener("submit", function(event){
   event.preventDefault();
 
   const amount = Number(document.getElementById("amount").value);
@@ -183,20 +182,23 @@ document.getElementById("paymentForm").addEventListener("submit",function(event)
     return;
   }
 
-  const reference = "BLP-" +
-    Date.now().toString(36).toUpperCase() +
-    "-" + Math.random().toString(36).slice(2,7).toUpperCase();
-
   document.getElementById("displayAmount").textContent =
-    amount.toLocaleString("en-IN",{
+    amount.toLocaleString("en-IN", {
       style:"currency",
       currency:"INR"
     });
 
-  document.getElementById("displayReference").textContent = reference;
-  document.getElementById("summary").style.display = "block";
-  document.getElementById("result").style.display = "block";
+  document.getElementById("amountPage").style.display = "none";
+  document.getElementById("paymentPage").style.display = "block";
+
+  window.scrollTo(0,0);
 });
+
+function goBack(){
+  document.getElementById("paymentPage").style.display = "none";
+  document.getElementById("amountPage").style.display = "block";
+  window.scrollTo(0,0);
+}
 </script>
 
 </body>
