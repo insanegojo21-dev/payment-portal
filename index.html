@@ -4,370 +4,200 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BlueLedger Air | Flight Booking</title>
+<title>BlueLedger Pay | Secure Payments</title>
+<meta name="theme-color" content="#101b35">
+
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;font-family:Arial,sans-serif;
- background:#f2f5fa;color:#17243a
+  font-family:Arial,sans-serif;
+  background:#f3f6fc;
+  color:#17233d;
+  min-height:100vh;
 }
 header{
- background:#082b55;color:white;
- padding:18px 6%;display:flex;
- justify-content:space-between;align-items:center
+  background:#101b35;
+  color:white;
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-.logo{font-size:23px;font-weight:bold}
-.logo span{color:#52c4ff}
-header small{color:#d5eaff}
-.hero{
- background:linear-gradient(120deg,#07336c,#087fc0);
- color:white;padding:45px 6% 90px
-}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:#48c6a8}
+.tag{font-size:12px;color:#bdc9df}
+main{max-width:950px;margin:45px auto;padding:0 18px}
+.hero{text-align:center;margin-bottom:30px}
 .hero h1{font-size:32px;margin-bottom:10px}
-.hero p{color:#d7eaff}
-.container{max-width:1050px;margin:auto;padding:0 15px}
-.searchbox{
- background:white;color:#17243a;
- padding:22px;border-radius:15px;
- margin-top:-58px;position:relative;
- box-shadow:0 8px 25px #142c4920
+.hero p{color:#68758c;line-height:1.6}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{
+  background:white;
+  border-radius:18px;
+  padding:27px;
+  box-shadow:0 8px 30px #17233d0c;
 }
-.searchbox h2{margin-top:0;font-size:20px}
-.fields{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:13px
+.card h2{font-size:20px;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:bold;margin:17px 0 8px}
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid #dce3ef;
+  border-radius:10px;
+  font-size:16px;
 }
-.field label{
- display:block;font-size:12px;color:#63748b;
- margin-bottom:7px;font-weight:bold
+button{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  background:#2868dc;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:20px;
 }
-input,select{
- width:100%;padding:13px;
- border:1px solid #d6deea;border-radius:8px;
- background:white;font-size:15px;color:#17243a
+.qr-area{
+  background:#f5f8fd;
+  border:2px dashed #cbd6e7;
+  border-radius:14px;
+  min-height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
 }
-.btn{
- border:0;border-radius:8px;padding:14px 20px;
- background:#087bd0;color:white;
- font-size:15px;font-weight:bold;cursor:pointer
+.qr-placeholder{color:#64738c;line-height:1.7}
+.symbol{font-size:45px;margin-bottom:10px}
+.amount{font-size:32px;font-weight:800;margin:15px 0}
+.notice{
+  background:#fff7e6;
+  color:#79530c;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+  margin-top:18px;
 }
-.searchbtn{width:100%;margin-top:17px}
-.section{padding:30px 0}
-.section h2{font-size:22px}
-.flight{
- background:white;border-radius:12px;
- padding:17px;margin:13px 0;
- box-shadow:0 3px 12px #142c4910
+.result{
+  display:none;
+  background:#edf8f4;
+  border-radius:12px;
+  padding:15px;
+  margin-top:18px;
+  line-height:1.7;
 }
-.flighttop{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px
-}
-.airline{font-weight:bold;font-size:16px}
-.price{font-size:21px;font-weight:bold;color:#0874c5}
-.flighttimes{
- display:flex;justify-content:space-between;
- align-items:center;margin:20px 0
-}
-.flighttimes strong{font-size:20px}
-.flighttimes small{display:block;color:#718096;margin-top:5px}
-.line{flex:1;border-top:1px dashed #aab7c8;margin:0 12px}
-.bookbtn{width:100%}
-.hidden{display:none!important}
-.panel{
- background:white;border-radius:13px;
- padding:22px;margin:20px 0;
- box-shadow:0 3px 15px #142c4912
-}
-.panel h2{margin-top:0}
-.panel input{margin-bottom:14px}
-.back{
- background:#eaf2fa;color:#14568a;
- margin-bottom:15px
-}
-.note{
- background:#fff4d9;color:#805b0b;
- padding:12px;border-radius:8px;
- font-size:13px;line-height:1.5
-}
-.ticket{
- border:2px dashed #1680bd;
- border-radius:13px;padding:20px;
- background:#f5fbff
-}
-.ticket h2{color:#075c9c}
-.pnr{font-size:25px;font-weight:bold;color:#0875bd}
-footer{
- background:#082b55;color:#d8e8f8;
- text-align:center;padding:22px;font-size:13px;
- margin-top:35px
-}
-@media(min-width:700px){
- .fields{grid-template-columns:repeat(4,1fr)}
- .hero h1{font-size:42px}
+.reference{font-weight:bold;word-break:break-all}
+footer{text-align:center;color:#8290a6;font-size:12px;padding:25px}
+@media(max-width:700px){
+  .layout{grid-template-columns:1fr}
+  .hero h1{font-size:26px}
+  header{padding:18px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">✈ BlueLedger <span>Air</span></div>
- <small>FLIGHT BOOKING PORTAL</small>
+  <div class="logo">BlueLedger <span>Pay</span></div>
+  <div class="tag">PAYMENT PORTAL</div>
 </header>
 
+<main>
+
 <section class="hero">
- <div class="container">
-  <h1>Explore the world with us.</h1>
-  <p>Find your flight. Choose your journey. Travel happy.</p>
- </div>
+  <h1>Simple. Secure. Payments.</h1>
+  <p>Enter the amount to create a payment request.</p>
 </section>
 
-<main class="container">
- <section class="searchbox" id="search">
-  <h2>✈ Search Flights</h2>
-  <div class="fields">
-   <div class="field">
-    <label>FROM</label>
-    <select id="from">
-     <option value="Delhi">Delhi (DEL)</option>
-     <option value="Mumbai">Mumbai (BOM)</option>
-     <option value="Bengaluru">Bengaluru (BLR)</option>
-     <option value="Kolkata">Kolkata (CCU)</option>
-     <option value="Chennai">Chennai (MAA)</option>
-     <option value="Hyderabad">Hyderabad (HYD)</option>
-    </select>
-   </div>
-   <div class="field">
-    <label>TO</label>
-    <select id="to">
-     <option value="Mumbai">Mumbai (BOM)</option>
-     <option value="Delhi">Delhi (DEL)</option>
-     <option value="Bengaluru">Bengaluru (BLR)</option>
-     <option value="Kolkata">Kolkata (CCU)</option>
-     <option value="Chennai">Chennai (MAA)</option>
-     <option value="Hyderabad">Hyderabad (HYD)</option>
-    </select>
-   </div>
-   <div class="field">
-    <label>TRAVEL DATE</label>
-    <input type="date" id="date">
-   </div>
-   <div class="field">
-    <label>PASSENGERS</label>
-    <select id="passengers">
-     <option value="1">1 Passenger</option>
-     <option value="2">2 Passengers</option>
-     <option value="3">3 Passengers</option>
-     <option value="4">4 Passengers</option>
-     <option value="5">5 Passengers</option>
-    </select>
-   </div>
-  </div>
-  <button class="btn searchbtn" onclick="searchFlights()">SEARCH FLIGHTS</button>
- </section>
+<div class="layout">
 
- <section class="section hidden" id="results">
-  <h2>Available Flights</h2>
-  <p id="route"></p>
-  <div id="flightList"></div>
- </section>
+<section class="card">
+  <h2>Enter Payment Amount</h2>
 
- <section class="panel hidden" id="passengerPanel">
-  <button class="btn back" onclick="showResults()">← Back to flights</button>
-  <h2>Passenger Details</h2>
-  <p id="selectedFlight"></p>
-  <form id="bookingForm">
-   <label>Full name</label>
-   <input id="fullName" required placeholder="Enter passenger name">
-   <label>Email address</label>
-   <input id="email" type="email" required placeholder="Enter email">
-   <label>Mobile number</label>
-   <input id="phone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
-   <button class="btn" type="submit" style="width:100%">CONTINUE TO PAYMENT</button>
+  <form id="paymentForm">
+    <label for="amount">Amount (INR)</label>
+    <input
+      id="amount"
+      type="number"
+      placeholder="Enter amount"
+      min="1"
+      max="1000000"
+      step="0.01"
+      required
+    >
+
+    <button type="submit">Continue to Payment</button>
   </form>
- </section>
+</section>
 
- <section class="panel hidden" id="paymentPanel">
-  <h2>Payment</h2>
-  <p id="paymentSummary"></p>
-  <div class="note">
-   DEMO PAYMENT ONLY: This is a student project.
-   No money will be collected and no real payment will be made.
-  </div>
-  <br>
-  <label>Select payment method</label>
-  <select id="paymentMethod">
-   <option>UPI (Demo)</option>
-   <option>Debit Card (Demo)</option>
-   <option>Credit Card (Demo)</option>
-  </select>
-  <br><br>
-  <button class="btn" onclick="completeBooking()" style="width:100%">
-   CONFIRM DEMO PAYMENT
-  </button>
- </section>
+<section class="card">
+  <h2>Payment Summary</h2>
 
- <section class="panel hidden" id="confirmation">
-  <div class="ticket">
-   <h2>✓ Booking Confirmed</h2>
-   <p>BlueLedger Air — Demo E-Ticket</p>
-   <p>BOOKING REFERENCE</p>
-   <div class="pnr" id="pnr"></div>
-   <hr>
-   <p id="ticketName"></p>
-   <p id="ticketRoute"></p>
-   <p id="ticketDate"></p>
-   <p id="ticketFlight"></p>
-   <p id="ticketPassengers"></p>
-   <h2 id="ticketPrice"></h2>
-   <div class="note">
-    This is a simulated ticket for project demonstration.
-    It is not valid for actual air travel.
-   </div>
+  <div class="qr-area">
+    <div class="qr-placeholder">
+      <div class="symbol">▦</div>
+      <strong>IOB Merchant QR</strong>
+      <p>Bank integration is not connected yet.</p>
+    </div>
   </div>
-  <br>
-  <button class="btn" onclick="window.print()" style="width:100%">
-   PRINT / SAVE TICKET
-  </button>
-  <br><br>
-  <button class="btn back" onclick="location.reload()" style="width:100%">
-   BOOK ANOTHER FLIGHT
-  </button>
- </section>
+
+  <div id="summary" style="display:none">
+    <p style="margin-top:20px;color:#68758c">Amount to pay</p>
+    <div class="amount" id="displayAmount">₹0.00</div>
+    <p><strong>Reference:</strong></p>
+    <p class="reference" id="displayReference"></p>
+  </div>
+
+  <div class="notice">
+    <strong>Payment integration pending</strong><br>
+    This demonstration does not generate an actual IOB QR code,
+    initiate a bank payment, or confirm money received.
+    Approved IOB merchant integration is required for real payments.
+  </div>
+
+  <div class="result" id="result">
+    <strong>Payment request created.</strong><br>
+    Status: Awaiting bank integration
+  </div>
+</section>
+
+</div>
 </main>
 
 <footer>
- © 2026 BlueLedger Air | Flight Booking Demonstration
- <br><br>Educational project only. Not an actual airline service.
+© 2026 BlueLedger Pay. Payment portal demonstration.
 </footer>
 
 <script>
-let chosenFlight=null;
-let currentBookings=[];
+document.getElementById("paymentForm").addEventListener("submit",function(event){
+  event.preventDefault();
 
-const flights=[
- {airline:"BlueSky Airways",code:"BA 101",time:"06:30",arrival:"08:45",price:4500},
- {airline:"SkyConnect Airlines",code:"SC 205",time:"10:15",arrival:"12:30",price:5200},
- {airline:"Air Horizon",code:"AH 310",time:"15:00",arrival:"17:15",price:4900},
- {airline:"CloudWings",code:"CW 415",time:"19:20",arrival:"21:35",price:5700}
-];
+  const amount = Number(document.getElementById("amount").value);
 
-const dateInput=document.getElementById("date");
-const today=new Date();
-const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000)
- .toISOString().split("T")[0];
-dateInput.min=localToday;
-dateInput.value=localToday;
+  if(!Number.isFinite(amount) || amount < 1 || amount > 1000000){
+    alert("Please enter a valid amount.");
+    return;
+  }
 
-function showOnly(id){
- ["results","passengerPanel","paymentPanel","confirmation"]
- .forEach(x=>document.getElementById(x).classList.add("hidden"));
- if(id) document.getElementById(id).classList.remove("hidden");
-}
+  const reference = "BLP-" +
+    Date.now().toString(36).toUpperCase() +
+    "-" + Math.random().toString(36).slice(2,7).toUpperCase();
 
-function searchFlights(){
- const from=document.getElementById("from").value;
- const to=document.getElementById("to").value;
- const date=dateInput.value;
+  document.getElementById("displayAmount").textContent =
+    amount.toLocaleString("en-IN",{
+      style:"currency",
+      currency:"INR"
+    });
 
- if(from===to){alert("Please select different departure and destination cities.");return;}
- if(!date || date<localToday){alert("Please select a valid travel date.");return;}
-
- document.getElementById("route").textContent=
- from+" → "+to+" | "+date;
-
- const list=document.getElementById("flightList");
- list.innerHTML="";
-
- flights.forEach((f,i)=>{
-  const card=document.createElement("div");
-  card.className="flight";
-  card.innerHTML=`
-   <div class="flighttop">
-    <div class="airline">✈ ${f.airline}<br>
-    <small>${f.code}</small></div>
-    <div class="price">₹${f.price.toLocaleString("en-IN")}</div>
-   </div>
-   <div class="flighttimes">
-    <div><strong>${f.time}</strong><small>${from}</small></div>
-    <div class="line"></div>
-    <div><strong>${f.arrival}</strong><small>${to}</small></div>
-   </div>
-   <button class="btn bookbtn" onclick="selectFlight(${i})">BOOK NOW</button>`;
-  list.appendChild(card);
- });
- showOnly("results");
- document.getElementById("results").scrollIntoView({behavior:"smooth"});
-}
-
-function selectFlight(i){
- chosenFlight=flights[i];
- document.getElementById("selectedFlight").textContent=
- chosenFlight.airline+" | "+chosenFlight.code+
- " | ₹"+chosenFlight.price.toLocaleString("en-IN")+" per passenger";
- showOnly("passengerPanel");
- document.getElementById("passengerPanel").scrollIntoView({behavior:"smooth"});
-}
-
-function showResults(){
- showOnly("results");
-}
-
-document.getElementById("bookingForm").addEventListener("submit",function(e){
- e.preventDefault();
- const count=Number(document.getElementById("passengers").value);
- const total=chosenFlight.price*count;
-
- document.getElementById("paymentSummary").textContent=
- "Flight: "+chosenFlight.code+
- " | Passengers: "+count+
- " | Total: ₹"+total.toLocaleString("en-IN");
-
- showOnly("paymentPanel");
- document.getElementById("paymentPanel").scrollIntoView({behavior:"smooth"});
+  document.getElementById("displayReference").textContent = reference;
+  document.getElementById("summary").style.display = "block";
+  document.getElementById("result").style.display = "block";
 });
-
-function completeBooking(){
- const name=document.getElementById("fullName").value.trim();
- const email=document.getElementById("email").value.trim();
- const phone=document.getElementById("phone").value.trim();
-
- if(!name || !email || !/^[0-9]{10}$/.test(phone)){
-  alert("Please complete the passenger details first.");
-  return;
- }
-
- const count=Number(document.getElementById("passengers").value);
- const total=chosenFlight.price*count;
- const pnr="BL"+Math.random().toString(36).substring(2,8).toUpperCase();
-
- document.getElementById("pnr").textContent=pnr;
- document.getElementById("ticketName").textContent="Passenger: "+name;
- document.getElementById("ticketRoute").textContent=
- document.getElementById("from").value+" → "+
- document.getElementById("to").value;
- document.getElementById("ticketDate").textContent=
- "Travel date: "+dateInput.value;
- document.getElementById("ticketFlight").textContent=
- "Flight: "+chosenFlight.airline+" ("+chosenFlight.code+")";
- document.getElementById("ticketPassengers").textContent=
- "Passengers: "+count;
- document.getElementById("ticketPrice").textContent=
- "Total: ₹"+total.toLocaleString("en-IN");
-
- const booking={
-  pnr:pnr,name:name,email:email,phone:phone,
-  route:document.getElementById("from").value+" → "+
-  document.getElementById("to").value,
-  date:dateInput.value,flight:chosenFlight.code,
-  passengers:count,total:total
- };
-
- currentBookings.push(booking);
- showOnly("confirmation");
- document.getElementById("confirmation").scrollIntoView({behavior:"smooth"});
-}
-
 </script>
+
 </body>
 </html>
